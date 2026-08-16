@@ -1,0 +1,51 @@
+# Gradle
+.gradle/
+build/
+**/build/
+.kotlin/
+
+# Local SDK / machine config
+local.properties
+*.iml
+
+# Android Studio / IntelliJ
+.idea/
+*.ipr
+*.iws
+.navigation/
+captures/
+output.json
+
+# Android build artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Signing — never commit keys
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+
+# Optional local env
+.env
+.env.*
