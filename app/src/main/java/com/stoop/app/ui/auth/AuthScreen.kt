@@ -30,6 +30,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.stoop.app.data.AuthRepository
+import com.stoop.app.domain.DEMO_EMAIL
 import com.stoop.app.ui.theme.Clay
 import com.stoop.app.ui.theme.Danger
 import com.stoop.app.ui.theme.Paper
@@ -130,7 +131,7 @@ fun AuthScreen(
             if (!signUp) {
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Demo: jules@stoop.demo — any password.",
+                    "Demo: $DEMO_EMAIL — any password.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

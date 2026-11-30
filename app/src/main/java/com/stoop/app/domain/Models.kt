@@ -1,7 +1,11 @@
 package com.stoop.app.domain
 
+import java.text.DecimalFormat
+import java.text.NumberFormat
 import java.time.Duration
 import java.time.Instant
+import java.util.Currency
+import java.util.Locale
 
 enum class Category(val label: String) {
     Furniture("Furniture"),
@@ -24,18 +28,18 @@ enum class Condition(val label: String) {
 }
 
 enum class Neighborhood(val label: String) {
-    Mission("Mission"),
-    SoMa("SoMa"),
-    Dogpatch("Dogpatch"),
-    Potrero("Potrero"),
-    Marina("Marina"),
-    HayesValley("Hayes Valley"),
-    Castro("Castro"),
-    NoeValley("Noe Valley"),
-    BernalHeights("Bernal Heights"),
-    Richmond("Richmond"),
-    Sunset("Sunset"),
-    NorthBeach("North Beach"),
+    MtEden("Mt Eden"),
+    Balmoral("Balmoral"),
+    Ponsonby("Ponsonby"),
+    GreyLynn("Grey Lynn"),
+    Kingsland("Kingsland"),
+    Newmarket("Newmarket"),
+    Onehunga("Onehunga"),
+    Devonport("Devonport"),
+    Henderson("Henderson"),
+    Manukau("Manukau"),
+    Papatoetoe("Papatoetoe"),
+    Otahuhu("Ōtāhuhu"),
     Other("Other"),
 }
 
@@ -76,7 +80,7 @@ data class Listing(
     val sold: Boolean = false,
 ) {
     val priceLabel: String
-        get() = if (priceCents == 0) "Free" else "$${priceCents / 100}"
+        get() = if (priceCents == 0) "Free" else formatNzd(priceCents / 100)
 
     fun expired(now: Instant = Instant.now()): Boolean = now.isAfter(expiresAt)
 }
@@ -98,5 +102,22 @@ data class ChatMessage(
     val createdAt: Instant = Instant.now(),
 )
 
-const val CITY = "san-francisco"
+private val nzLocale: Locale = Locale.forLanguageTag("en-NZ")
+
+/** Whole dollars, en-NZ grouping, with an explicit NZ$ symbol (the locale's own symbol is "$"). */
+fun formatNzd(dollars: Int): String {
+    val format = NumberFormat.getCurrencyInstance(nzLocale)
+    format.currency = Currency.getInstance("NZD")
+    format.maximumFractionDigits = 0
+    format.minimumFractionDigits = 0
+    if (format is DecimalFormat) {
+        val symbols = format.decimalFormatSymbols
+        symbols.currencySymbol = "NZ$"
+        format.decimalFormatSymbols = symbols
+    }
+    return format.format(dollars)
+}
+
+const val CITY = "auckland"
+const val DEMO_EMAIL = "aroha@stoop.demo"
 const val LISTING_LIFE_DAYS = 14L

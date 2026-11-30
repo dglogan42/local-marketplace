@@ -2,7 +2,7 @@
 
 Local classifieds without Facebook. Private sellers, a two-week listing life, and no canned “is this available?” button.
 
-Android-first. English-only. One city in the demo (San Francisco). The home screen is **today’s listings**, not a login wall.
+Android-first. English-only. One city in the demo (Auckland). The home screen is **today’s listings**, not a login wall.
 
 This is an original product. It is not Facebook Marketplace, does not use that name or look, and does not talk to Meta.
 
@@ -24,7 +24,7 @@ Not in v1: maps SDK, shipping, payments, push, shops, ads, Play Store.
 ## Layout
 
 ```
-app/src/main    UI, domain, Room demo backend, SF seed
+app/src/main    UI, domain, Room demo backend, Auckland seed
 ```
 
 No Firebase flavor. Demo is Room on-device.
@@ -61,14 +61,16 @@ In Android Studio: File → Open this folder, run configuration **debug**.
 
 ## Demo accounts
 
-No Google account. Seeded SF neighbors (Jules, Sam, Priya, Devon, Mina, Owen, Harper, Nico) plus eighteen listings (lounge chair, Allez, Minilogue, Le Creuset, and the rest).
+No Google account. Prices are NZ$. Seeded Auckland neighbors (Aroha Bennett, Sione Taufa, Ananya Shah, Mei Lim, Leilani Ioane, Callum Reid, Sophie Fraser, Ravi Nair) plus eighteen listings (kayak, Avanti Giro, Minilogue, jandals, and the rest).
+
+Suburbs in the filters: Mt Eden, Balmoral (Dominion Road), Ponsonby, Grey Lynn, Kingsland, Newmarket, Onehunga, Devonport, Henderson, Manukau, Papatoetoe, Ōtāhuhu.
 
 - Continue as a listed neighbor, or create a profile
-- Email sign-in: `jules@stoop.demo` and any password
+- Email sign-in: `aroha@stoop.demo` and any password
 
 Tabs: **Browse** · **Saved** · **Inbox** · **You**
 
-Jules already has threads on the vinyl lot and the Allez.
+Aroha already has threads on the vinyl lot and the Avanti.
 
 ## License
 
