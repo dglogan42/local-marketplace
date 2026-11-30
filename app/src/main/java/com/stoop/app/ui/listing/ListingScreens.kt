@@ -61,6 +61,7 @@ import com.stoop.app.domain.LISTING_LIFE_DAYS
 import com.stoop.app.domain.Listing
 import com.stoop.app.domain.Neighbor
 import com.stoop.app.domain.Neighborhood
+import com.stoop.app.domain.formatNzd
 import com.stoop.app.ui.components.ChipRow
 import com.stoop.app.ui.components.EmptyState
 import com.stoop.app.ui.components.InitialsAvatar
@@ -139,7 +140,7 @@ class ListingDetailViewModel @Inject constructor(
 
     suspend fun sendOffer(userId: String, sellerId: String, dollars: Int): String {
         val id = chat.getOrCreate(listingId, userId, sellerId)
-        chat.send(id, userId, "Offer: $$dollars, pickup this week.")
+        chat.send(id, userId, "Offer: ${formatNzd(dollars)}, pickup this week.")
         return id
     }
 }
@@ -263,7 +264,7 @@ fun ListingDetailScreen(
                     value = offer,
                     onValueChange = { offer = it.filter { ch -> ch.isDigit() } },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Your offer, dollars") },
+                    label = { Text("Your offer, NZ$") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                 )
@@ -359,7 +360,7 @@ fun CreateListingScreen(
     var description by remember { mutableStateOf("") }
     var category by remember { mutableStateOf(Category.Home) }
     var condition by remember { mutableStateOf(Condition.Good) }
-    var neighborhood by remember { mutableStateOf(me?.neighborhood ?: Neighborhood.Mission) }
+    var neighborhood by remember { mutableStateOf(me?.neighborhood ?: Neighborhood.MtEden) }
     var error by remember { mutableStateOf<String?>(null) }
 
     Column(Modifier.fillMaxSize()) {
@@ -393,7 +394,7 @@ fun CreateListingScreen(
             OutlinedTextField(
                 value = price,
                 onValueChange = { price = it.filter { ch -> ch.isDigit() } },
-                label = { Text("Price in dollars (0 = free)") },
+                label = { Text("Price in NZ$ (0 = free)") },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,

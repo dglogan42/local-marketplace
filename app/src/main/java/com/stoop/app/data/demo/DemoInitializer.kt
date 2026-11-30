@@ -26,37 +26,35 @@ class DemoInitializer @Inject constructor(
         val conversations = db.conversations()
         val messages = db.messages()
         val now = Instant.parse("2026-08-16T18:00:00Z").toEpochMilli()
+        val texts = SeedData.threadTexts
+        fun sentAt(index: Int) = now - (texts.size - index) * 1_800_000L
 
-        conversations.insert(
-            ConversationEntity(
-                id = "jules_priya_vinyl",
-                listingId = "vinyl",
-                memberA = "jules",
-                memberB = "priya",
-                lastText = "Make it $75 and it's yours. 18th and Guerrero.",
-                lastAt = now - 3_600_000,
-                lastSenderId = "priya",
-            ),
-        )
-        conversations.insert(
-            ConversationEntity(
-                id = "jules_sam_bike",
-                listingId = "bike",
-                memberA = "jules",
-                memberB = "sam",
-                lastText = "Yes 56. Stem is 90mm. Come ride it on the Highway lot Saturday 10.",
-                lastAt = now - 7_200_000,
-                lastSenderId = "sam",
-            ),
-        )
-        SeedData.threadTexts.forEachIndexed { index, (convo, sender, text) ->
+        suspend fun insertThread(id: String, listingId: String, memberA: String, memberB: String) {
+            val lastIndex = texts.indexOfLast { it.first == id }
+            val last = texts[lastIndex]
+            conversations.insert(
+                ConversationEntity(
+                    id = id,
+                    listingId = listingId,
+                    memberA = memberA,
+                    memberB = memberB,
+                    lastText = last.third,
+                    lastAt = sentAt(lastIndex),
+                    lastSenderId = last.second,
+                ),
+            )
+        }
+
+        insertThread(SeedData.VINYL_THREAD, "vinyl", "ananya", "aroha")
+        insertThread(SeedData.BIKE_THREAD, "bike", "aroha", "sione")
+        texts.forEachIndexed { index, (convo, sender, text) ->
             messages.insert(
                 MessageEntity(
                     id = "seed-$index",
                     conversationId = convo,
                     senderId = sender,
                     text = text,
-                    createdAt = now - (4 - index) * 1_800_000L,
+                    createdAt = sentAt(index),
                 ),
             )
         }

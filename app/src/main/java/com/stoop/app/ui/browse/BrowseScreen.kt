@@ -43,6 +43,7 @@ import com.stoop.app.data.ListingRepository
 import com.stoop.app.domain.Category
 import com.stoop.app.domain.Listing
 import com.stoop.app.domain.Neighborhood
+import com.stoop.app.domain.formatNzd
 import com.stoop.app.ui.components.EmptyState
 import com.stoop.app.ui.components.ListingTile
 import com.stoop.app.ui.theme.Clay
@@ -178,7 +179,7 @@ fun BrowseScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Up to $${maxPrice.toInt()}", style = MaterialTheme.typography.bodyMedium)
+                        Text("Up to ${formatNzd(maxPrice.toInt())}", style = MaterialTheme.typography.bodyMedium)
                         Text("${visible.size} listings", style = MaterialTheme.typography.bodyMedium)
                     }
                     Slider(

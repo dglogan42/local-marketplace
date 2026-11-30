@@ -183,7 +183,7 @@ fun EditProfileScreen(
     val me by viewModel.me.collectAsStateWithLifecycle()
     var name by remember(me?.id) { mutableStateOf(me?.displayName.orEmpty()) }
     var bio by remember(me?.id) { mutableStateOf(me?.bio.orEmpty()) }
-    var neighborhood by remember(me?.id) { mutableStateOf(me?.neighborhood ?: Neighborhood.Mission) }
+    var neighborhood by remember(me?.id) { mutableStateOf(me?.neighborhood ?: Neighborhood.MtEden) }
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
@@ -261,7 +261,7 @@ class OnboardingViewModel @Inject constructor(
 fun OnboardingScreen(viewModel: OnboardingViewModel = hiltViewModel()) {
     val me by viewModel.me.collectAsStateWithLifecycle()
     var name by remember(me?.id) { mutableStateOf(me?.displayName.orEmpty()) }
-    var neighborhood by remember { mutableStateOf(Neighborhood.Mission) }
+    var neighborhood by remember { mutableStateOf(Neighborhood.MtEden) }
 
     Column(
         Modifier

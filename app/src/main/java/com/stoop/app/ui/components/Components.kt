@@ -41,9 +41,10 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
-private val zone = ZoneId.of("America/Los_Angeles")
-private val dayFmt = DateTimeFormatter.ofPattern("MMM d")
+private val zone = ZoneId.of("Pacific/Auckland")
+private val dayFmt = DateTimeFormatter.ofPattern("d MMM", Locale.forLanguageTag("en-NZ"))
 
 fun Instant.postedLabel(now: Instant = Instant.now()): String {
     val hours = Duration.between(this, now).toHours()
